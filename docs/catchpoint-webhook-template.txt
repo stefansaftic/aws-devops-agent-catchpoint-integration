@@ -1,0 +1,30 @@
+Catchpoint Alert Data Webhook Template
+=======================================
+
+Copy and paste this template into the Catchpoint Alert Data Webhook
+configuration (Settings > API > Alert Data Webhook > Format > Template).
+
+See: https://www.servicenow.com/docs/r/it-operations-management/event-management/catchpoint-event-collection.html
+
+-----------------------------------------------------------------------
+
+{
+"Source": "CatchPoint",
+"severity": "${notificationLevelId}",
+"alertType": "${AlertType}",
+"time_of_event": "${alertCreateDateUtc(YYYY-MM-DD HH:MI:SS)}",
+"monitorType": "${Switch(${MonitorTypeId},'0', 'IE','2', 'Object','3','Emulated','8', 'Ping','9', 'Tracert','10', 'DNS-Traversal','11', 'Ping-TCP','12', 'DNS-Exp', '13','DNS-Direct', '14','Tracert-UDP', '15', 'Port-TCP','16', 'FTP','17', 'Data-Push-API','18', 'Chrome','19', 'Playback', '20', 'Playback-Mobile', '21', 'SMTP', '22', 'Port-UDP', '23', 'Ping-UDP', '24', 'Streaming', '25', 'API', '26', 'Mobile', '27', 'SFTP', '28', 'SSH', '29', 'Tracert-TCP')}",
+"testName": "${TestName}",
+"testId": "${TestId}",
+"testUrl": "${TestUrl}",
+"testPath": "${testPath}",
+"testLink": "${testLink}",
+"productName": "${ProductName}",
+"clientId": "${ClientId}",
+"productId": "${productId}",
+"nodeName":"${nodeDetails("${nodeName}")}",
+"nodeClientServerAddress":"${nodeDetails(\"${NodeClientAddress},\"),}",
+"nodeServerAddress":  "${nodeDetails(\"${nodeServerAddress},\"),}",
+"Labels" : "${testLabels}",
+"addtionalInformation": "Test initial URL: ${testUrl}\n\nAlert type: ${AlertType}\n\nScatter Chart: ${scatterplotChartURL}\n\nWaterfall Chart: ${waterfallChartURL}\n\nTest properties: ${testLink}\n\nTest time of run / Test time of alert (Central Time): ${reportDateLocal(YYYY-MM-DD HH:MI:SS)} / ${alertCreateDateLocal(YYYY-MM-DD HH:MI:SS)}"
+}

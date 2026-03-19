@@ -1,0 +1,22 @@
+# SAM CLI configuration file
+# Copy this to samconfig.toml and customize, or run 'sam deploy --guided'
+# to generate it interactively.
+#
+#   cp samconfig.toml.example samconfig.toml
+
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "catchpoint-devops-agent-webhook"
+resolve_s3 = true
+s3_prefix = "catchpoint-devops-agent-webhook"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+confirm_changeset = true
+
+# Uncomment and fill in after first guided deploy:
+# parameter_overrides = "DevOpsAgentWebhookUrl=\"https://your-webhook-url\" DevOpsAgentWebhookSecret=\"your-secret\" BasicAuthUsername=\"catchpoint\" BasicAuthPassword=\"your-password\" ForwardWarnings=\"true\" ForwardCritical=\"true\" ForwardImproved=\"true\""
+
+[default.build.parameters]
+cached = true
+parallel = true

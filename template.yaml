@@ -1,0 +1,107 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Catchpoint Alert to DevOps Agent Webhook Pipeline.
+  Receives Catchpoint alerts via API Gateway, transforms them in Lambda,
+  and forwards to DevOps Agent webhook using HMAC v1 authentication.
+
+# ---------------------------------------------------------------------------
+# Parameters
+# ---------------------------------------------------------------------------
+Parameters:
+  DevOpsAgentWebhookUrl:
+    Type: String
+    Description: The DevOps Agent webhook endpoint URL
+    NoEcho: true
+
+  DevOpsAgentWebhookSecret:
+    Type: String
+    Description: The HMAC secret key for signing requests to DevOps Agent
+    NoEcho: true
+
+  BasicAuthUsername:
+    Type: String
+    Description: Basic Auth username for validating incoming Catchpoint webhook requests
+    Default: ''
+
+  BasicAuthPassword:
+    Type: String
+    Description: Basic Auth password for validating incoming Catchpoint webhook requests
+    NoEcho: true
+    Default: ''
+
+  ForwardWarnings:
+    Type: String
+    Description: Forward Catchpoint Warning alerts (level 0) to DevOps Agent
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
+
+  ForwardCritical:
+    Type: String
+    Description: Forward Catchpoint Critical alerts (level 1) to DevOps Agent
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
+
+  ForwardImproved:
+    Type: String
+    Description: Forward Catchpoint Improved/resolved alerts (level 3) to DevOps Agent
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
+
+# ---------------------------------------------------------------------------
+# Globals
+# ---------------------------------------------------------------------------
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 128
+    Runtime: nodejs20.x
+
+# ---------------------------------------------------------------------------
+# Resources
+# ---------------------------------------------------------------------------
+Resources:
+  CatchpointWebhookFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-catchpoint-handler'
+      Description: Receives Catchpoint alerts and forwards them to DevOps Agent webhook
+      Handler: index.handler
+      CodeUri: lambda/
+      Environment:
+        Variables:
+          DEVOPS_AGENT_WEBHOOK_URL: !Ref DevOpsAgentWebhookUrl
+          DEVOPS_AGENT_WEBHOOK_SECRET: !Ref DevOpsAgentWebhookSecret
+          BASIC_AUTH_USERNAME: !Ref BasicAuthUsername
+          BASIC_AUTH_PASSWORD: !Ref BasicAuthPassword
+          FORWARD_WARNINGS: !Ref ForwardWarnings
+          FORWARD_CRITICAL: !Ref ForwardCritical
+          FORWARD_IMPROVED: !Ref ForwardImproved
+      Events:
+        CatchpointAlert:
+          Type: HttpApi
+          Properties:
+            Path: /webhook/catchpoint
+            Method: POST
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+Outputs:
+  ApiGatewayUrl:
+    Description: The URL of the API Gateway endpoint for Catchpoint webhooks
+    Value: !Sub 'https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/webhook/catchpoint'
+
+  CatchpointWebhookFunctionArn:
+    Description: ARN of the Lambda function
+    Value: !GetAtt CatchpointWebhookFunction.Arn
+
+  CatchpointWebhookFunctionName:
+    Description: Name of the Lambda function
+    Value: !Ref CatchpointWebhookFunction

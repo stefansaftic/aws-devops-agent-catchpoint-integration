@@ -1,0 +1,8 @@
+{
+  "name": "catchpoint-to-devops-agent-lambda",
+  "version": "1.0.0",
+  "description": "Lambda function that receives Catchpoint alerts and forwards them to DevOps Agent webhook",
+  "main": "index.mjs",
+  "type": "module",
+  "license": "Apache-2.0"
+}

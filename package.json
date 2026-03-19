@@ -1,0 +1,17 @@
+{
+  "name": "devops-agent-webhook",
+  "version": "1.0.0",
+  "description": "Catchpoint Alert → AWS Lambda → DevOps Agent Webhook pipeline",
+  "private": true,
+  "scripts": {
+    "build": "sam build",
+    "deploy": "sam build && sam deploy",
+    "deploy:guided": "sam build && sam deploy --guided",
+    "delete": "sam delete",
+    "mock:send": "node mock/send-catchpoint-alert.mjs",
+    "mock:resolve": "node mock/send-catchpoint-improved-alert.mjs",
+    "mock:direct": "node mock/send-direct-to-devops-agent.mjs"
+  },
+  "author": "Stefan Saftic <stefan.saftic@gmail.com>",
+  "license": "Apache-2.0"
+}
