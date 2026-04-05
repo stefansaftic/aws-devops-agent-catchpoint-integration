@@ -95,12 +95,12 @@ const catchpointAlert = {
 //   0 = Warning  → HIGH priority, action: created
 //   1 = Critical → CRITICAL priority, action: created
 //   2 = System Internal → skipped
-//   3 = Improved → LOW priority, action: resolved
+//   3 = Improved → MEDIUM priority, action: resolved
 // ---------------------------------------------------------------------------
 const CATCHPOINT_LEVELS = {
   0: { priority: 'HIGH', action: 'created' },
   1: { priority: 'CRITICAL', action: 'created' },
-  3: { priority: 'LOW', action: 'resolved' },
+  3: { priority: 'MEDIUM', action: 'resolved' },
 };
 
 const alertType = catchpointAlert.alertType || 'Unknown';
@@ -119,12 +119,12 @@ const eventTimestamp = catchpointAlert.time_of_event
 // Use testId as stable incident ID so "Improved" alerts can resolve the original incident
 const incidentId = `catchpoint-${testId}`;
 
-// Differentiate title and description based on action
-let title;
-let description;
+// Use consistent title format for all actions
+const title = `CatchPoint Alert: ${alertType} - ${testName} (${monitorType})`;
 
+// Description varies based on action
+let description;
 if (mapping.action === 'resolved') {
-  title = `✅ CatchPoint Resolved: ${alertType} - ${testName} (${monitorType})`;
   description = [
     `Alert RESOLVED for test "${testName}" (ID: ${testId}).`,
     `Test metrics have returned to normal thresholds.`,
@@ -136,7 +136,6 @@ if (mapping.action === 'resolved') {
     catchpointAlert.addtionalInformation || '',
   ].join('\n');
 } else if (mapping.action === 'closed') {
-  title = `🔒 CatchPoint Closed: ${alertType} - ${testName} (${monitorType})`;
   description = [
     `Alert CLOSED for test "${testName}" (ID: ${testId}).`,
     `The alert has been closed.`,
@@ -148,7 +147,6 @@ if (mapping.action === 'resolved') {
     catchpointAlert.addtionalInformation || '',
   ].join('\n');
 } else {
-  title = `🚨 CatchPoint Alert: ${alertType} - ${testName} (${monitorType})`;
   description = [
     `Alert TRIGGERED for test "${testName}" (ID: ${testId}).`,
     '',

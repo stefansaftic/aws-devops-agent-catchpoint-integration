@@ -29,7 +29,7 @@ const CATCHPOINT_LEVELS = {
   0: { name: 'Warning', priority: 'HIGH', action: 'created', forwardFlag: () => FORWARD_WARNINGS },
   1: { name: 'Critical', priority: 'CRITICAL', action: 'created', forwardFlag: () => FORWARD_CRITICAL },
   2: { name: 'System Internal', priority: null, action: null, forwardFlag: () => false }, // always skip
-  3: { name: 'Improved', priority: 'LOW', action: 'resolved', forwardFlag: () => FORWARD_IMPROVED },
+  3: { name: 'Improved', priority: 'MEDIUM', action: 'resolved', forwardFlag: () => FORWARD_IMPROVED },
 };
 
 // ---------------------------------------------------------------------------
@@ -170,12 +170,12 @@ function transformCatchpointToDevOpsAgent(catchpointAlert, priority, action) {
   // Use testId as stable incident ID so "Improved" alerts can resolve the original incident
   const incidentId = `catchpoint-${testId}`;
 
-  // Differentiate title and description based on action
-  let title;
-  let description;
+  // Use consistent title format for all actions
+  const title = `CatchPoint Alert: ${alertType} - ${testName} (${monitorType})`;
 
+  // Description varies based on action
+  let description;
   if (action === 'resolved') {
-    title = `✅ CatchPoint Resolved: ${alertType} - ${testName} (${monitorType})`;
     description = [
       `Alert RESOLVED for test "${testName}" (ID: ${testId}).`,
       `Test metrics have returned to normal thresholds.`,
@@ -187,7 +187,6 @@ function transformCatchpointToDevOpsAgent(catchpointAlert, priority, action) {
       catchpointAlert.addtionalInformation || '',
     ].join('\n');
   } else if (action === 'closed') {
-    title = `🔒 CatchPoint Closed: ${alertType} - ${testName} (${monitorType})`;
     description = [
       `Alert CLOSED for test "${testName}" (ID: ${testId}).`,
       `The alert has been closed.`,
@@ -199,7 +198,6 @@ function transformCatchpointToDevOpsAgent(catchpointAlert, priority, action) {
       catchpointAlert.addtionalInformation || '',
     ].join('\n');
   } else {
-    title = `🚨 CatchPoint Alert: ${alertType} - ${testName} (${monitorType})`;
     description = [
       `Alert TRIGGERED for test "${testName}" (ID: ${testId}).`,
       '',
