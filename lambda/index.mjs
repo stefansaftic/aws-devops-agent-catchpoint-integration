@@ -220,7 +220,12 @@ function transformCatchpointToDevOpsAgent(catchpointAlert, priority, action) {
     description,
     timestamp,
     service: catchpointAlert.productName || 'CatchPoint',
-    data: catchpointAlert,
+    data: {
+      metadata: {
+        ...catchpointAlert,
+        _source: 'catchpoint',
+      },
+    },
   };
 }
 

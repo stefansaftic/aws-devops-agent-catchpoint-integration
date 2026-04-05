@@ -169,7 +169,12 @@ const devOpsAgentPayload = {
   description,
   timestamp: eventTimestamp,
   service: catchpointAlert.productName || 'CatchPoint',
-  data: catchpointAlert,
+  data: {
+    metadata: {
+      ...catchpointAlert,
+      _source: 'catchpoint',
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------

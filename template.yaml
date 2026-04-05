@@ -61,7 +61,9 @@ Globals:
   Function:
     Timeout: 30
     MemorySize: 128
-    Runtime: nodejs20.x
+    Runtime: nodejs24.x
+    Architectures:
+      - arm64
 
 # ---------------------------------------------------------------------------
 # Resources
