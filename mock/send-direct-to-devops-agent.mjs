@@ -120,7 +120,7 @@ const eventTimestamp = catchpointAlert.time_of_event
 const incidentId = `catchpoint-${testId}`;
 
 // Use consistent title format for all actions
-const title = `CatchPoint Alert: ${alertType} - ${testName} (${monitorType})`;
+const title = `CatchPoint Alert: ${testName} (${monitorType})`;
 
 // Description varies based on action
 let description;
